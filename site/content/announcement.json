@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "message": "This week only: we're dancing Wednesday, Nov 25 instead of Thursday to avoid the Thanksgiving conflict.",
   "linkText": "See details",
   "linkUrl": "#schedule"
