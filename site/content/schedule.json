@@ -1,24 +1,6 @@
 {
   "weeks": [
     {
-      "shortDescription": "Apukuna an eDance wizard that drops sets all across Canada and the US.\nWe cherished the set he played last year. A genre-bent journey that ignited the dance floor.\nHis approach is distinctly live and improvisational. Through looping, live remixing, vocals, and\npercussion, he shapes each set in real time—blurring the line between DJ and live performance.",
-      "somaticOffering": "Pathways",
-      "bio": "Rooted in both global and contemporary sounds, Apukuna artfully merges heart-centered\nfrequencies with soul-shaking movement. He describes his sonic creations as “a movement, a\nmeditation, and a prayer for an awakening heart”.\nHe’s performed and facilitated at gatherings internationally, including BOOM Festival (Portugal),\nDreamersland (Poland), Ecstatic Dance Festival (Cyprus), Connexion Extatique (Canada), Rise\nWellness Festival (Canada), Beyond Music & Arts Festival (Turkey), Wicked Woods Music\nFestival (Canada), Sonic Springs (Canada) and Burning Man (USA).\nFind him on SoundCloud, where his mixes attract a global following. His “Return of the Bird Tribes” journey is a\nsteady favorite along with mixes produced for Jumpsuit Records, NUMA, Baikal Nomads,\nEchoes from Venus, Ritmos del Sur and Cosmovision Records\nhttps://soundcloud.com/apukuna\n",
-      "soundcloudUrl": "https://soundcloud.com/apukuna",
-      "name": "Dj Apukuna",
-      "isSpecialEvent": false,
-      "date": "2026-12-10",
-      "photo": "/assets/images/uploads/dec-10th.png",
-      "tba": false,
-      "websiteUrl": "https://linktr.ee/APUKUNAMUSIC",
-      "somaticInstructorPhoto": "/assets/images/uploads/untitled-design.png",
-      "typeLabel": "Live DJ set",
-      "somaticInstructor": "ilona",
-      "showTicketButton": false,
-      "instagramUrl": "https://www.instagram.com/apukunamusic",
-      "somaticBlurb": "PATHWAYS\n\nStep into a land of exploration - where your body knows the way to play ✨\n\nFind depth within yourself and your movement as we explore nonlinear motion, body wisdom and wonder, the animate environment, connection with the other, and staying present within\n\nIf you’re anything like me maybe you’ve taken on some rules unconsciously limiting the way you move and explore as you dance…let this be an invitation to break up stagnation and free yourself once again ⚡️ \n\nWe will start with a soft meditation to help us land, then fall into motion as each topic is introduced with space to play\n\nNo rules, just an invitation to unlock new pathways \n\nOur weekly eDance offers a facilitated movement experience called Soma Lab.\nIt’s included in the regular cost of entry.\nEach Week:\n7-7:45pm Soma Lab\n8-10pm Ecstatic Dance\nAll together $22-18 Sliding Scale Payment\n\nBendEcstaticDance.com"
-    },
-    {
       "shortDescription": "An ecstatic dance journey which saunters in sounds of all tempos and temperatures. Rising from downtempo and global fusion through bass, trap and riddim into house, trance and baile funk.",
       "bio": "Niz Dass (Nate Mladenovic) is a DJ based in Seattle. DJing for over 20 years, he draws inspiration from his own explorations with dance, beginning in the nightclubs of Madrid, discovering ecstatic dance in Los Angeles, and learning the style of Brazilian Zouk in Seattle. A synesthete who sees color in music, he creates soundscapes that reflect the world as it appears. He is a regular for Seattle Ecstatica dance events, including Bloom Dance and Moon Dance.",
       "soundcloudUrl": "https://soundcloud.com/nizdass",
@@ -40,6 +22,22 @@
       "name": "Stay at home, love and hug elves and prepare to dance on NYE",
       "photo": "/assets/images/uploads/merry-christmas.png",
       "shortDescription": "Over the years we’ve learned that coordinating events near Christmas is a wildly weird time to get anything done. We’ll be skipping dance on Xmas eve but we will be back the following week to dance on New Years Eve! "
+    },
+    {
+      "shortDescription": "Sylvah Sol from Ashlantis Oregon melts us into the New Year with blazing glories of sonic blizzards that ignite our winter and leave us thirsty for the afterParty NYE Sauna soak at Temple iZ.",
+      "somaticOffering": "Contact Aikido",
+      "bio": "Sylvah Sol loves to dance! Through the exultation of movement, he aspires to play a role in the transmutation of feeling towards a greater resonance. A soul-soothing dance-wave delights in gradual rising, maximal crescendos, and thorough relaxation-integration. Sylvah Sol often interweaves ‘bass music’ with the percussive rhythms of conscious clubby (and mostly instrumental) dancehall, hiphop and house, contrasting darkness with euphoric overtones. All human-crafted music, directly $upporting the artists. May our motion in time-space connect us more deeply to center, harmony spiraling through all existence~”  \n\nHis DJ journey began in 2009 in Ashland, OR. Getting to play a swath of different venues and occasions has brought about an exciting variety of experiences. He’s had the honor of sharing the stage with artists such as Buku, David Starfire, El Papachango, DAR, Sugarbeats, Lapa and Killah Priest of Wu-Tang family.",
+      "soundcloudUrl": "https://soundcloud.com/sylvah_sol",
+      "name": "Dj Sylvah Sol",
+      "isSpecialEvent": false,
+      "date": "2026-12-31",
+      "photo": "/assets/images/uploads/ss.png",
+      "tba": false,
+      "somaticInstructorPhoto": "/assets/images/uploads/ss.png",
+      "typeLabel": "Live DJ set",
+      "somaticInstructor": "Sylvah Sol",
+      "showTicketButton": false,
+      "somaticBlurb": "From our center to the floor we balance, grounded yet floating, standing on the bridge between heaven and earth. Steve Paxton, founder of Contact Improv, drew upon his profound training in Aikido. Let’s help each other discover some valuable overlap! Practices will include blood-moving breathwork, balance awareness and befriending the floor, alongside physical and non-physical partner connections."
     }
   ]
 }
