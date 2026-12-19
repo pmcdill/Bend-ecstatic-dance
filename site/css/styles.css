@@ -726,6 +726,7 @@ html.js .reveal.is-visible {
 
 .calendar-modal { width: 560px; padding: 30px 34px 34px; }
 #calendar-modal .modal-close { position: absolute; top: 16px; right: 16px; }
+#feedback-modal .modal-close { position: absolute; top: 16px; right: 16px; }
 
 .cal-header {
   display: flex;
@@ -1253,6 +1254,9 @@ html.js .reveal.is-visible {
   padding: 70px 60px 80px;
   text-align: center;
   scroll-margin-top: 80px;
+  background: linear-gradient(180deg, rgba(240, 200, 138, .06), rgba(226, 183, 196, .08));
+  border-top: 1px solid rgba(240, 200, 138, .18);
+  border-bottom: 1px solid rgba(240, 200, 138, .18);
 }
 .feedback-intro {
   max-width: 480px;
@@ -1314,7 +1318,8 @@ html.js .reveal.is-visible {
      that's indistinguishable from true viewport-fixed, so the close
      button stays put as the modal's own content scrolls underneath it. */
   #artist-modal .modal-close,
-  #calendar-modal .modal-close {
+  #calendar-modal .modal-close,
+  #feedback-modal .modal-close {
     position: fixed;
     top: 16px;
     right: 16px;
