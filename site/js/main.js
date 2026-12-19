@@ -820,6 +820,95 @@
     if (e.target === calendarModal) closeCalendarModal();
   });
 
+  // ---------- feedback modal ----------
+  const feedbackModal = document.getElementById('feedback-modal');
+  const feedbackModalInner = feedbackModal.querySelector('.modal');
+  const feedbackModalCtl = makeModalController(feedbackModal, feedbackModalInner, closeFeedbackModal);
+  const feedbackForm = document.getElementById('feedback-form');
+  const feedbackTypeInputs = feedbackForm.querySelectorAll('input[name="feedback-type"]');
+  const feedbackContactFields = document.getElementById('feedback-contact-fields');
+  const feedbackStatus = document.getElementById('feedback-status');
+  const feedbackSubmitBtn = document.getElementById('feedback-submit-btn');
+
+  function openFeedbackModal() {
+    feedbackModalCtl.open();
+    feedbackModal.scrollTop = 0;
+    feedbackModalInner.scrollTop = 0;
+  }
+
+  function closeFeedbackModal() {
+    feedbackModalCtl.close();
+  }
+
+  function updateFeedbackContactFields() {
+    const checked = feedbackForm.querySelector('input[name="feedback-type"]:checked');
+    feedbackContactFields.hidden = !checked || checked.value !== 'contact';
+  }
+  feedbackTypeInputs.forEach((input) => input.addEventListener('change', updateFeedbackContactFields));
+
+  document.getElementById('open-feedback-btn').addEventListener('click', openFeedbackModal);
+  document.getElementById('feedback-modal-close').addEventListener('click', closeFeedbackModal);
+  feedbackModal.addEventListener('click', (e) => {
+    if (e.target === feedbackModal) closeFeedbackModal();
+  });
+
+  function setFeedbackStatus(text, kind) {
+    feedbackStatus.textContent = text;
+    feedbackStatus.className = 'feedback-status' + (kind ? ' feedback-status--' + kind : '');
+  }
+
+  feedbackForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const honeypot = document.getElementById('feedback-website').value;
+    const type = feedbackForm.querySelector('input[name="feedback-type"]:checked').value;
+    const message = document.getElementById('feedback-message').value.trim();
+    const name = document.getElementById('feedback-name').value.trim();
+    const email = document.getElementById('feedback-email').value.trim();
+    const phone = document.getElementById('feedback-phone').value.trim();
+
+    if (!message) {
+      setFeedbackStatus('Please add a message before sending.', 'error');
+      return;
+    }
+    if (type === 'contact' && !email && !phone) {
+      setFeedbackStatus('Add an email or phone number so we can reach you — or switch to anonymous.', 'error');
+      return;
+    }
+
+    // A bot that filled in the honeypot gets a fake "success" with nothing
+    // actually submitted, rather than an error that would tip it off.
+    if (honeypot) {
+      feedbackForm.reset();
+      updateFeedbackContactFields();
+      setFeedbackStatus('Thanks for your feedback!', 'success');
+      setTimeout(closeFeedbackModal, 1200);
+      return;
+    }
+
+    feedbackSubmitBtn.disabled = true;
+    setFeedbackStatus('Sending…');
+
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, message, name, email, phone, website: honeypot }),
+      });
+      if (!res.ok) throw new Error('Request failed with ' + res.status);
+
+      feedbackForm.reset();
+      updateFeedbackContactFields();
+      setFeedbackStatus('Thanks for your feedback!', 'success');
+      setTimeout(closeFeedbackModal, 1200);
+    } catch (err) {
+      console.error('Failed to submit feedback:', err);
+      setFeedbackStatus('Something went wrong sending that — mind trying again, or emailing us directly?', 'error');
+    } finally {
+      feedbackSubmitBtn.disabled = false;
+    }
+  });
+
   // ---------- "what exactly is ecstatic dance" voice switcher ----------
   const VOICES = {
     poet: { label: 'Poet-philosopher', text: 'To dance ecstatically is to become, for one trembling hour, a rumor of the wind — a body unlearning its edges, remembering it was always music only pretending to be still.' },

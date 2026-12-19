@@ -324,7 +324,72 @@
     </div>
   </section>
 
+  <!-- feedback -->
+  <section id="feedback" class="feedback">
+    <h2 class="section-eyebrow section-eyebrow--center">Feedback</h2>
+    <p class="feedback-intro">Have a thought on the music, the space, SomaLab, or anything else? We'd love to hear it — anonymously or not.</p>
+    <button type="button" class="btn-primary" id="open-feedback-btn">Share feedback</button>
+  </section>
+
   <footer class="site-footer">© 2026 Bend Ecstatic Dance · All rights reserved</footer>
+</div>
+
+<!-- feedback modal -->
+<div class="modal-overlay" id="feedback-modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title" tabindex="-1">
+    <button type="button" class="modal-close" id="feedback-modal-close" aria-label="Close">×</button>
+    <div class="modal-scroll">
+      <div class="modal-body">
+        <div class="label" id="feedback-modal-title">Share feedback</div>
+        <p class="modal-text">Stay anonymous, or share your info if you'd like us to follow up.</p>
+
+        <form id="feedback-form" novalidate>
+          <!-- Honeypot — invisible to real visitors, often filled in by bots.
+               Not display:none, since some simple bots skip those; kept out
+               of the tab order and the accessibility tree instead. -->
+          <div class="feedback-honeypot" aria-hidden="true">
+            <label for="feedback-website">Leave this field blank</label>
+            <input type="text" id="feedback-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="feedback-type-toggle" role="radiogroup" aria-label="How should we treat your feedback">
+            <label class="feedback-type-option">
+              <input type="radio" name="feedback-type" value="anonymous" checked>
+              <span>Stay anonymous</span>
+            </label>
+            <label class="feedback-type-option">
+              <input type="radio" name="feedback-type" value="contact">
+              <span>I'd like to be contacted</span>
+            </label>
+          </div>
+
+          <label class="feedback-field">
+            <span>Your feedback</span>
+            <textarea id="feedback-message" name="message" rows="5" maxlength="2000" required></textarea>
+          </label>
+
+          <div class="feedback-contact-fields" id="feedback-contact-fields" hidden>
+            <label class="feedback-field">
+              <span>Name</span>
+              <input type="text" id="feedback-name" name="name" maxlength="120" autocomplete="name">
+            </label>
+            <label class="feedback-field">
+              <span>Email</span>
+              <input type="email" id="feedback-email" name="email" maxlength="200" autocomplete="email">
+            </label>
+            <label class="feedback-field">
+              <span>Phone (optional)</span>
+              <input type="tel" id="feedback-phone" name="phone" maxlength="40" autocomplete="tel">
+            </label>
+          </div>
+
+          <div class="feedback-status" id="feedback-status" aria-live="polite"></div>
+
+          <button type="submit" class="btn-primary" id="feedback-submit-btn">Send feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script src="js/main.js"></script>
