@@ -319,7 +319,7 @@ html.js .reveal.is-visible {
   margin: 40px auto 0;
   display: flex;
   gap: 44px;
-  align-items: center;
+  align-items: flex-start;
   text-align: left;
   justify-content: center;
   flex-wrap: wrap;
@@ -344,6 +344,10 @@ html.js .reveal.is-visible {
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 18px 44px rgba(8, 5, 26, .5);
+  /* Aligns with the artist name's own top edge, not the smaller eyebrow
+     line above it — offset measured as the eyebrow's line height plus
+     the name's own top margin. */
+  margin-top: 26px;
 }
 .featured-info { flex: 1; min-width: 320px; }
 .featured-date {

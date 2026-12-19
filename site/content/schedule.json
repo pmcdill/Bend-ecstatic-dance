@@ -18,6 +18,7 @@
       "tba": false,
       "showTicketButton": false,
       "isSpecialEvent": false,
+      "cancelled": true,
       "date": "2026-12-24",
       "name": "Stay at home, love and hug elves and prepare to dance on NYE",
       "photo": "/assets/images/uploads/merry-christmas.png",
