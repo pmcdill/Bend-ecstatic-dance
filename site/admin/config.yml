@@ -60,6 +60,27 @@ collections:
           - { label: "Link text (optional)", name: "linkText", widget: "string", required: false }
           - { label: "Link URL (optional, e.g. #schedule)", name: "linkUrl", widget: "string", required: false }
 
+  - name: "feedback"
+    label: "Feedback"
+    files:
+      - name: "submissions"
+        label: "Feedback Submissions"
+        file: "site/content/feedback.json"
+        fields:
+          - label: "Entries"
+            name: "entries"
+            widget: "list"
+            hint: "Submitted from the \"Share feedback\" form on the site — newest first. Delete an entry here once you've read/handled it; nothing else on the site reads this list."
+            summary: "{{fields.submittedAt}} ({{fields.type}}) — {{fields.message}}"
+            fields:
+              - { label: "Submitted at", name: "submittedAt", widget: "datetime", required: false }
+              - { label: "Type", name: "type", widget: "select", options: ["anonymous", "contact"], required: false }
+              - { label: "Message", name: "message", widget: "text", required: false }
+              - { label: "Name", name: "name", widget: "string", required: false }
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "Phone", name: "phone", widget: "string", required: false }
+              - { label: "ID", name: "id", widget: "hidden", required: false }
+
   - name: "details"
     label: "Details"
     files:
