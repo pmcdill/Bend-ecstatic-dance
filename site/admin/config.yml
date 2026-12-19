@@ -70,15 +70,15 @@ collections:
           - label: "Entries"
             name: "entries"
             widget: "list"
-            hint: "Submitted from the \"Share feedback\" form on the site — newest first. Delete an entry here once you've read/handled it; nothing else on the site reads this list."
-            summary: "{{fields.submittedAt}} ({{fields.type}}) — {{fields.message}}"
+            hint: "Submitted from the \"Share feedback\" form on the site — newest first, read-only (Decap has no built-in \"view only\" field, so every field below is hidden rather than editable — everything you need to read is in the line itself). Delete an entry (its remove control) once you've read/handled it; nothing else on the site reads this list."
+            summary: "{{fields.submittedAt}} · {{fields.type}} — {{fields.message}} — {{fields.name}} {{fields.email}} {{fields.phone}}"
             fields:
-              - { label: "Submitted at", name: "submittedAt", widget: "datetime", required: false }
-              - { label: "Type", name: "type", widget: "select", options: ["anonymous", "contact"], required: false }
-              - { label: "Message", name: "message", widget: "text", required: false }
-              - { label: "Name", name: "name", widget: "string", required: false }
-              - { label: "Email", name: "email", widget: "string", required: false }
-              - { label: "Phone", name: "phone", widget: "string", required: false }
+              - { label: "Submitted at", name: "submittedAt", widget: "hidden", required: false }
+              - { label: "Type", name: "type", widget: "hidden", required: false }
+              - { label: "Message", name: "message", widget: "hidden", required: false }
+              - { label: "Name", name: "name", widget: "hidden", required: false }
+              - { label: "Email", name: "email", widget: "hidden", required: false }
+              - { label: "Phone", name: "phone", widget: "hidden", required: false }
               - { label: "ID", name: "id", widget: "hidden", required: false }
 
   - name: "details"
