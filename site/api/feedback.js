@@ -74,6 +74,7 @@ module.exports = async function handler(req, res) {
 
     const entry = {
       id: require('crypto').randomUUID(),
+      status: 'New',
       submittedAt: new Date().toISOString(),
       type,
       message,
