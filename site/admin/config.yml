@@ -60,28 +60,6 @@ collections:
           - { label: "Link text (optional)", name: "linkText", widget: "string", required: false }
           - { label: "Link URL (optional, e.g. #schedule)", name: "linkUrl", widget: "string", required: false }
 
-  - name: "feedback"
-    label: "Feedback"
-    files:
-      - name: "submissions"
-        label: "Feedback Submissions"
-        file: "site/content/feedback.json"
-        fields:
-          - label: "Entries"
-            name: "entries"
-            widget: "list"
-            hint: "Submitted from the \"Share feedback\" form on the site — newest first, read-only besides Status (Decap has no built-in \"view only\" field, so every other field below is hidden rather than editable — everything you need to read is in the line itself). Set Status to \"Archived\" once you've read/handled one — nothing is ever deleted automatically, and nothing else on the site reads this list. As with any edit here, click Publish afterward to save it."
-            summary: "[{{fields.status}}] {{fields.submittedAt}} · {{fields.type}} — {{fields.message}} — {{fields.name}} {{fields.email}} {{fields.phone}}"
-            fields:
-              - { label: "Status", name: "status", widget: "select", options: ["New", "Archived"], default: "New" }
-              - { label: "Submitted at", name: "submittedAt", widget: "hidden", required: false }
-              - { label: "Type", name: "type", widget: "hidden", required: false }
-              - { label: "Message", name: "message", widget: "hidden", required: false }
-              - { label: "Name", name: "name", widget: "hidden", required: false }
-              - { label: "Email", name: "email", widget: "hidden", required: false }
-              - { label: "Phone", name: "phone", widget: "hidden", required: false }
-              - { label: "ID", name: "id", widget: "hidden", required: false }
-
   - name: "details"
     label: "Details"
     files:

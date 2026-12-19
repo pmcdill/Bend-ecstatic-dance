@@ -1,16 +1,15 @@
 // Receives a feedback submission from the modal on the public site and
-// commits it as a new entry in content/feedback.json, via the GitHub
-// Contents API — so it shows up in the Decap CMS "Feedback" collection the
-// same way schedule/details/announcement edits do, without needing the
-// visitor to authenticate with GitHub themselves.
+// emails it to the organizer via Resend — no CMS/GitHub involved, so
+// archiving or deleting a submission is just normal Gmail behavior.
 //
-// Requires FEEDBACK_GITHUB_TOKEN (a GitHub token scoped to this repo's
-// contents, read+write) as a Vercel environment variable.
+// Requires RESEND_API_KEY as a Vercel environment variable. The sandbox
+// sender (onboarding@resend.dev) only delivers to the email address that
+// owns the Resend account, so that account should be signed up as
+// ecstaticdancebend@gmail.com itself — otherwise a verified sending
+// domain is needed instead.
 
-const OWNER = 'pmcdill';
-const REPO = 'Bend-ecstatic-dance';
-const FILE_PATH = 'site/content/feedback.json';
-const BRANCH = 'main';
+const TO_EMAIL = 'ecstaticdancebend@gmail.com';
+const FROM_EMAIL = 'Bend Ecstatic Dance Feedback <onboarding@resend.dev>';
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_FIELD_LENGTH = 200;
@@ -25,9 +24,9 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  const token = process.env.FEEDBACK_GITHUB_TOKEN;
-  if (!token) {
-    console.error('FEEDBACK_GITHUB_TOKEN is not set');
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.error('RESEND_API_KEY is not set');
     res.status(500).json({ error: 'Feedback is not configured yet' });
     return;
   }
@@ -49,61 +48,53 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  // A bot filled in the honeypot — report success without writing anything,
+  // A bot filled in the honeypot — report success without sending anything,
   // so it doesn't learn to adjust and try again.
   if (honeypot) {
     res.status(200).json({ ok: true });
     return;
   }
 
-  const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28',
-  };
+  const lines = [
+    `Submitted: ${new Date().toISOString()}`,
+    `Type: ${type === 'contact' ? 'Wants to be contacted' : 'Anonymous'}`,
+    '',
+    message,
+  ];
+  if (type === 'contact') {
+    lines.push(
+      '',
+      '---',
+      `Name: ${name || '(not given)'}`,
+      `Email: ${email || '(not given)'}`,
+      `Phone: ${phone || '(not given)'}`,
+    );
+  }
 
   try {
-    const getRes = await fetch(`${apiUrl}?ref=${BRANCH}`, { headers });
-    if (!getRes.ok) {
-      throw new Error('Failed to read feedback.json: ' + getRes.status);
-    }
-    const file = await getRes.json();
-    const current = JSON.parse(Buffer.from(file.content, 'base64').toString('utf-8'));
-    const entries = Array.isArray(current.entries) ? current.entries : [];
-
-    const entry = {
-      id: require('crypto').randomUUID(),
-      status: 'New',
-      submittedAt: new Date().toISOString(),
-      type,
-      message,
-      name,
-      email,
-      phone,
-    };
-    // Newest first, so new submissions are immediately visible at the top
-    // of the Decap CMS list without the organizer needing to scroll.
-    entries.unshift(entry);
-
-    const updated = JSON.stringify({ entries }, null, 2) + '\n';
-    const putRes = await fetch(apiUrl, {
-      method: 'PUT',
-      headers,
+    const emailRes = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
-        message: 'New feedback submission',
-        content: Buffer.from(updated, 'utf-8').toString('base64'),
-        sha: file.sha,
-        branch: BRANCH,
+        from: FROM_EMAIL,
+        to: [TO_EMAIL],
+        // Lets the organizer just hit Reply in Gmail to respond directly,
+        // when the visitor shared an email to be reached at.
+        reply_to: type === 'contact' && email ? email : undefined,
+        subject: type === 'contact' ? 'New feedback — wants a reply' : 'New anonymous feedback',
+        text: lines.join('\n'),
       }),
     });
-    if (!putRes.ok) {
-      throw new Error('Failed to write feedback.json: ' + putRes.status);
+    if (!emailRes.ok) {
+      throw new Error('Resend request failed: ' + emailRes.status + ' ' + (await emailRes.text()));
     }
 
     res.status(200).json({ ok: true });
   } catch (err) {
-    console.error('Feedback submission failed:', err);
-    res.status(502).json({ error: 'Could not save feedback right now' });
+    console.error('Feedback email failed:', err);
+    res.status(502).json({ error: 'Could not send feedback right now' });
   }
 };
