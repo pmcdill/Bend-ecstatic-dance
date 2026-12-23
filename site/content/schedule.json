@@ -36,6 +36,17 @@
       "tba": false,
       "typeLabel": "Live DJ set",
       "showTicketButton": false
+    },
+    {
+      "shortDescription": "Local Bend Dj Hannah Miller who throws down the heart and the heavy graces our eDance for the first time",
+      "name": "DJ MiiLAH BEATS",
+      "isSpecialEvent": false,
+      "date": "2027-01-14",
+      "cancelled": false,
+      "photo": "/assets/images/uploads/miilah-beats.png",
+      "tba": false,
+      "typeLabel": "Live DJ set",
+      "showTicketButton": false
     }
   ]
 }
