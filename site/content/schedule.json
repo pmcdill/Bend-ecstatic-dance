@@ -1,20 +1,6 @@
 {
   "weeks": [
     {
-      "shortDescription": "An ecstatic dance journey which saunters in sounds of all tempos and temperatures. Rising from downtempo and global fusion through bass, trap and riddim into house, trance and baile funk.",
-      "bio": "Niz Dass (Nate Mladenovic) is a DJ based in Seattle. DJing for over 20 years, he draws inspiration from his own explorations with dance, beginning in the nightclubs of Madrid, discovering ecstatic dance in Los Angeles, and learning the style of Brazilian Zouk in Seattle. A synesthete who sees color in music, he creates soundscapes that reflect the world as it appears. He is a regular for Seattle Ecstatica dance events, including Bloom Dance and Moon Dance.",
-      "soundcloudUrl": "https://soundcloud.com/nizdass",
-      "name": "Dj Niz Dass",
-      "isSpecialEvent": false,
-      "date": "2026-12-17",
-      "photo": "/assets/images/uploads/nizz.png",
-      "tba": false,
-      "typeLabel": "Live DJ set",
-      "somaticInstructor": "",
-      "showTicketButton": false,
-      "instagramUrl": "https://www.instagram.com/nizdass/"
-    },
-    {
       "tba": false,
       "showTicketButton": false,
       "isSpecialEvent": false,
@@ -25,14 +11,14 @@
       "shortDescription": "Over the years we’ve learned that coordinating events near Christmas is a wildly weird time to get anything done. We’ll be skipping dance on Xmas eve but we will be back the following week to dance on New Years Eve! "
     },
     {
-      "shortDescription": "Sylvah Sol from Ashlantis Oregon melts us into the New Year with blazing glories of sonic blizzards that ignite our winter and leave us thirsty for the afterParty NYE Sauna soak at Temple iZ.",
+      "shortDescription": "Sylvah Sol from Ashlantis Oregon melts us into the New Year with blazing glories of sonic blizzards that ignite our winter and leave us thirsty for the afterParty at Temple iZ.\n7-7:45 pm Contact Aikido with Sylvah Sol\n8-10pm Ecstatic Dance with Sylvah Sol\n10pm into the New Year and beyond join us for the AfterParty at Temple iZ\nJoSauna, Singing into the New Year with Fitz and iLona's Spanish Grape Tradition at the MajikMoment",
       "somaticOffering": "Contact Aikido",
       "bio": "Sylvah Sol loves to dance! Through the exultation of movement, he aspires to play a role in the transmutation of feeling towards a greater resonance. A soul-soothing dance-wave delights in gradual rising, maximal crescendos, and thorough relaxation-integration. Sylvah Sol often interweaves ‘bass music’ with the percussive rhythms of conscious clubby (and mostly instrumental) dancehall, hiphop and house, contrasting darkness with euphoric overtones. All human-crafted music, directly $upporting the artists. May our motion in time-space connect us more deeply to center, harmony spiraling through all existence~”  \n\nHis DJ journey began in 2009 in Ashland, OR. Getting to play a swath of different venues and occasions has brought about an exciting variety of experiences. He’s had the honor of sharing the stage with artists such as Buku, David Starfire, El Papachango, DAR, Sugarbeats, Lapa and Killah Priest of Wu-Tang family.",
       "soundcloudUrl": "https://soundcloud.com/sylvah_sol",
       "name": "Dj Sylvah Sol",
       "isSpecialEvent": false,
       "date": "2026-12-31",
-      "photo": "/assets/images/uploads/ss.png",
+      "photo": "/assets/images/uploads/sylvah-sol.png",
       "tba": false,
       "somaticInstructorPhoto": "/assets/images/uploads/ss.png",
       "typeLabel": "Live DJ set",
