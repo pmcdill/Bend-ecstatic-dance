@@ -25,6 +25,17 @@
       "somaticInstructor": "Sylvah Sol",
       "showTicketButton": false,
       "somaticBlurb": "From our center to the floor we balance, grounded yet floating, standing on the bridge between heaven and earth. Steve Paxton, founder of Contact Improv, drew upon his profound training in Aikido. Let’s help each other discover some valuable overlap! Practices will include blood-moving breathwork, balance awareness and befriending the floor, alongside physical and non-physical partner connections."
+    },
+    {
+      "shortDescription": "One of the absolute best in the game, El Ha suits up to bring you his latest creation. PSYCLES. Known for his attunement to excellence an El show is a meeting with truth.",
+      "name": "PSYCLES",
+      "isSpecialEvent": false,
+      "date": "2027-01-07",
+      "cancelled": false,
+      "photo": "/assets/images/uploads/j-a-n-7.png",
+      "tba": false,
+      "typeLabel": "Live DJ set",
+      "showTicketButton": false
     }
   ]
 }
