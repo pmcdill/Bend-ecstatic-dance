@@ -545,11 +545,10 @@ html.js .reveal.is-visible {
   color: var(--cream);
   font-size: 18px;
   line-height: 1;
-  /* Now a DOM sibling that comes *before* .modal-scroll (so its fixed/
+  /* A DOM sibling that comes *before* .modal-scroll (so its fixed/
      absolute positioning isn't carried along by that element's own
      scrolling) — equal (auto) stacking order falls back to document
-     order, which would otherwise let .modal-photo-scrim and friends
-     paint over it. */
+     order, which would otherwise let scrolled content paint over it. */
   z-index: 2;
 }
 
@@ -658,21 +657,15 @@ html.js .reveal.is-visible {
 
 /* ---------- artist modal ---------- */
 
-.modal-photo {
-  position: relative;
-  width: 100%;
-  height: min(46vh, 420px);
-  overflow: hidden;
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 24px 24px 0 32px;
 }
-.modal-photo-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(58, 31, 61, .92));
-  pointer-events: none;
-}
-#artist-modal .modal-close { position: absolute; top: 16px; right: 16px; }
-.modal-photo-caption { position: absolute; left: 32px; bottom: 18px; }
-.modal-photo-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.modal-header .modal-close { flex: none; }
+.modal-photo-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .modal-date { font-size: var(--fs-1); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--amber); }
 .modal-type-badge {
   font-size: var(--fs-1);
@@ -684,7 +677,15 @@ html.js .reveal.is-visible {
   border: 1px solid rgba(226, 183, 196, .4);
   color: var(--cream);
 }
-.modal-name { font-family: var(--serif); font-size: var(--fs-6); line-height: 1; margin-top: 6px; }
+
+/* square photo, shown at ~half the modal's width and centered — the
+   uploaded artist photos are square (1080x1080) flyer graphics, so this
+   shows the whole image instead of cropping it into a wide banner */
+.modal-photo-wrap { display: flex; justify-content: center; padding: 20px 34px 0; }
+.modal-photo { width: 50%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; border: 1px solid rgba(226, 183, 196, .3); }
+
+.modal-photo-caption { padding: 18px 34px 0; text-align: center; }
+.modal-name { font-family: var(--serif); font-size: var(--fs-6); line-height: 1; }
 
 .modal-body { padding: 30px 34px 34px; }
 
@@ -1329,6 +1330,10 @@ html.js .reveal.is-visible {
     right: 16px;
     z-index: 5;
   }
+  /* The close button above is lifted out of .modal-header's flex flow by
+     `position: fixed`, so the header doesn't know to leave room for it —
+     without this the date/badge pills run underneath it. */
+  .modal-header { padding-right: 64px; }
 
   .nav { padding: 16px 22px; }
   .nav.is-compact { padding: 8px 22px; }
@@ -1370,6 +1375,7 @@ html.js .reveal.is-visible {
   .schedule { padding: 60px 24px 48px; }
   .details, .about { padding: 48px 24px; }
   .schedule-card-photo { width: 100%; height: 160px; }
+  .modal-photo { width: 70%; }
   .modal-name { font-size: var(--fs-5); }
   .voice-box { min-height: 280px; }
 }
